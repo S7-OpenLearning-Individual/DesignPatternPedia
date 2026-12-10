@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Design Pattern Pedia">
+  <rect width="64" height="64" rx="14" fill="#25c2a0"/>
+  <g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.5">
+    <line x1="19" y1="20" x2="45" y2="20"/>
+    <line x1="19" y1="20" x2="32" y2="46"/>
+    <line x1="45" y1="20" x2="32" y2="46"/>
+  </g>
+  <rect x="11" y="12" width="16" height="16" rx="2.5" fill="#ffffff"/>
+  <circle cx="45" cy="20" r="8.5" fill="#ffffff"/>
+  <path d="M32 37 L41 53 H23 Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

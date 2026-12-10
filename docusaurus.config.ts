@@ -5,7 +5,6 @@ import packageJson from "./package.json";
 import "dotenv/config";
 
 const baseUrlOrDefault = process.env.BASE_URL || "/";
-const useAdvancedSearch = process.env.SEARCH === "ADVANCED";
 
 const config: Config = {
   title: "Design Pattern Pedia",
@@ -14,7 +13,7 @@ const config: Config = {
   future: {
     v4: true,
   },
-  url: "https://your-docusaurus-site.example.com",
+  url: "https://s7-openlearning-individual.github.io",
   baseUrl: baseUrlOrDefault,
   customFields: {
     // We need to pass this directly as process.env is not available in the client bundle. But we do need this variable in the client bundle.
@@ -48,33 +47,18 @@ const config: Config = {
   ],
   themes: [
     "@docusaurus/theme-live-codeblock",
-    ...(useAdvancedSearch
-      ? []
-      : [
-          [
-            require.resolve("@easyops-cn/docusaurus-search-local"),
-            {
-              hashed: true,
-              indexDocs: true,
-              indexPages: true,
-              indexBlog: false,
-            },
-          ],
-        ]),
+    [
+      require.resolve("@easyops-cn/docusaurus-search-local"),
+      {
+        hashed: true,
+        indexDocs: true,
+        indexPages: true,
+        indexBlog: false,
+      },
+    ],
     "@docusaurus/theme-mermaid",
   ],
   themeConfig: {
-    ...(useAdvancedSearch
-      ? {
-          algolia: {
-            appId: "QFVS6MUVRT",
-            apiKey: "cafb35d52858566ca1ff1cabdb161d4c",
-            indexName: "YOUR_INDEX_NAME",
-            contextualSearch: true,
-            searchPagePath: "search",
-          },
-        }
-      : {}),
     image: "img/docusaurus-social-card.jpg",
     colorMode: {
       respectPrefersColorScheme: true,
@@ -84,6 +68,7 @@ const config: Config = {
       logo: {
         alt: "Design Pattern Pedia Logo",
         src: "img/logo.svg",
+        srcDark: "img/logo-dark.svg",
       },
       items: [
         {

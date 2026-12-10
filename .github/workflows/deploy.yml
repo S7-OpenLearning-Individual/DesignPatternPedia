@@ -25,7 +25,7 @@ jobs:
 
       - name: Build website
         env:
-          SEARCH: ${{ secrets.SEARCH }}
+          BASE_URL: /DesignPatternPedia/
         run: npm run build
 
       - name: Upload Pages Artifact
